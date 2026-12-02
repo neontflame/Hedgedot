@@ -11,10 +11,19 @@ var prevState:PlayerStatePattern = null
 #region Technical
 @export_category('Technical')
 @export var plySprite:AnimatedSprite2D
+@export var plyCam: Camera2D
+@export var inpReader: InputReader
 
+@export_group("Player Collisions")
 @export var defaultColl:CollisionShape2D
 @export var rollingColl:CollisionShape2D
 @export var currentColl:String = "default"
+@export_group("")
+
+@export_group("Rotative Nodes")
+@export var rotateable_things_node: Marker2D
+@export var ignore_rotation_node: Marker2D
+@export_group("")
 #endregion
 
 #region Stats
@@ -80,24 +89,22 @@ func handlePhysics(controllable = true, grav = GRAVITY):
 		decelCool = Maths.desubpixel(AIR_ACCEL)
 	
 	if canControl:
+		var axis = inpReader.get_horizontal_axis()
+		
 		if spinning:
-			if Input.is_action_pressed("ui_left"):
-				if (motion.x > 0):
-					motion.x -= decelCool
-					if (motion.x <= 0):
-						motion.x = -0.5 # deceleration quirk
-			elif Input.is_action_pressed("ui_right"):
-				if (motion.x < 0):
-					motion.x += decelCool
-					if (motion.x >= 0):
-						motion.x = 0.5 # deceleration quirk
+			if axis != 0.0:
+				if motion.x * axis < 0.0:
+					motion.x += axis * decelCool
+
+					if sign(motion.x) != sign(motion.x - axis * decelCool):
+						motion.x = axis * 0.5
 		else:
 			# manually transcribed from sonic retro's sonic physics guide
-			if Input.is_action_just_pressed("ui_down"):
+			if Input.is_action_just_pressed("down"):
 				if abs(motion.x) >= Maths.desubpixel(128):
 					spinning = true
-			if Input.is_action_pressed("ui_left"):
-				if Input.is_action_just_pressed("ui_left"):
+			if Input.is_action_pressed("left"):
+				if Input.is_action_just_pressed("left"):
 					skidding = (motion.x > 4)
 				if (motion.x > 0):
 					motion.x -= decelCool
@@ -108,8 +115,8 @@ func handlePhysics(controllable = true, grav = GRAVITY):
 					motion.x -= accelCool
 					if (motion.x <= Maths.desubpixel(-TOP_SPEED)):
 						motion.x = Maths.desubpixel(-TOP_SPEED)
-			if Input.is_action_pressed("ui_right"):
-				if Input.is_action_just_pressed("ui_right"):
+			if Input.is_action_pressed("right"):
+				if Input.is_action_just_pressed("right"):
 					skidding = (motion.x < -4)
 				if (motion.x < 0):
 					motion.x += decelCool
@@ -153,8 +160,8 @@ func handlePhysics(controllable = true, grav = GRAVITY):
 					motion.y = 0
 					up_direction = Vector2(0.0, -1.0)
 		
-		if (not Input.is_action_pressed("ui_right") \
-		and not Input.is_action_pressed("ui_left")) \
+		if (not Input.is_action_pressed("right") \
+		and not Input.is_action_pressed("left")) \
 		or not canControl:
 			if abs(motion.x) < 0.001:
 				skidding = false
@@ -181,8 +188,15 @@ func handlePhysics(controllable = true, grav = GRAVITY):
 	# Sonic the Rotationhog
 	var deg90 = (PI/2)
 	var deg45 = (PI/4)
-	velocity = motion.rotated(up_direction.angle() + deg90) * 60
-	rotation = round((up_direction.angle() + deg90) / deg90) * -deg90
+	
+	velocity = motion.rotated(up_direction.angle() + deg90) * 60.0
+	
+	var rotationhog_value = round((up_direction.angle() + deg90) / deg90) * -deg90
+	
+	defaultColl.rotation = rotationhog_value
+	rollingColl.rotation = rotationhog_value
+	rotateable_things_node.rotation = rotationhog_value
+	
 	# print("vel: ", motion, " | vel(air): ", prevAirMotion, " | angle: ", rad_to_deg(rotation), " | floor: ", is_on_floor())
 	# and for my next trick i will indent an expression
 	plySprite.rotation = (
@@ -192,16 +206,17 @@ func handlePhysics(controllable = true, grav = GRAVITY):
 							* deg45
 						) - rotation
 	
-	if is_on_wall() and landedFrames > 10:
-		print("Wall push")
+	if is_on_wall():
 		motion.x = clampf(motion.x, -1, 1)
+		if landedFrames > 10:
+			print("Wall push")
 	
 	move_and_slide()
 
 func handleJump(controllable = true):
 	# jump!
 	if is_on_floor():
-		if Input.is_action_just_pressed("ui_up") and controllable:
+		if Input.is_action_just_pressed("gen_a") and controllable:
 			# print('pressed')
 			jumping = true
 			holdingJump = true
@@ -225,9 +240,22 @@ func _physics_process(delta: float) -> void:
 	if controlLock > 0:
 		controlLock -= 1
 		
+	handle_camera(delta)
 	handlePhysics()
 	debugFuckery()
 	curState.update()
+
+#region Camera Fucks
+func handle_camera(delta: float) -> void:
+	var camera_offset_calculation = sign(get_real_velocity().x) * 100.0
+	var offset_speed_calculation = 5.0 * delta
+	
+	if abs(motion.x) > 5.0:
+		plyCam.position.x = lerp(plyCam.position.x, camera_offset_calculation, offset_speed_calculation)
+	else:
+		if is_on_floor():
+			plyCam.position.x = lerp(plyCam.position.x, 0.0, offset_speed_calculation)
+#endregion
 
 #region Utilitary functions
 func toggleCurrentCollision():
@@ -273,6 +301,9 @@ func changeState(new_state:Variant):
 		changeStateByName(str(new_state))
 
 func changeStateByPattern(new_state:PlayerStatePattern):
+	if curState == new_state:
+		return
+	
 	if new_state != null:
 		prevState = curState
 		curState = new_state

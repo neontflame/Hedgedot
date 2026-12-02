@@ -1,0 +1,15 @@
+[gd_resource type="Theme" format=3 uid="uid://dq3ngaijp3t0d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ymgya"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yb7i1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jimsv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2yxy2"]
+
+[resource]
+Button/styles/focus = SubResource("StyleBoxEmpty_ymgya")
+Button/styles/hover = SubResource("StyleBoxEmpty_yb7i1")
+Button/styles/normal = SubResource("StyleBoxEmpty_jimsv")
+Button/styles/pressed = SubResource("StyleBoxEmpty_2yxy2")

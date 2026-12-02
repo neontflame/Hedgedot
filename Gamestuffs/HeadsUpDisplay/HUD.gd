@@ -1,7 +1,7 @@
-extends Node2D
+extends CanvasLayer
 class_name HUD
 
-@export var lifeCounter:Node2D
+@export var lifeCounter: Control
 
 func _ready() -> void:
 	var name:String = GameUtils.get_char_info(SonicGame.info["player"]).hudName

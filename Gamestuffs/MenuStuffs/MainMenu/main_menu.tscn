@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://j8fsjdl2ejx"]
+
+[ext_resource type="Script" uid="uid://nd5d2s0v6y71" path="res://Gamestuffs/MenuStuffs/MainMenu/main_menu.gd" id="1_vfbks"]
+[ext_resource type="PackedScene" uid="uid://dm5wrte4xgfuw" path="res://Gamestuffs/MenuStuffs/SettingsMenu/settings_menu.tscn" id="2_cy28r"]
+[ext_resource type="FontFile" uid="uid://bfyfs74g6gepd" path="res://CoolUtils/OnerbUtils/Fonts/ModernDOS8x16.ttf" id="2_yb7i1"]
+[ext_resource type="Theme" uid="uid://dq3ngaijp3t0d" path="res://Gamestuffs/ThemeStuffs/empty_ashell_button.tres" id="2_ymgya"]
+[ext_resource type="Texture2D" uid="uid://bqj7fn4feh4d" path="res://Gamestuffs/MenuStuffs/Components/Art/hedgedot_menu_bg.png" id="3_sba5c"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_s1fef"]
+font = ExtResource("2_yb7i1")
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0, 2)
+
+[node name="MainMenu" type="Control" unique_id=1407453364 node_paths=PackedStringArray("button_vbox", "play_button", "settings_button", "menu_content_control")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("1_vfbks")
+button_vbox = NodePath("MenuContent/Buttons")
+play_button = NodePath("MenuContent/Buttons/PlayButton")
+settings_button = NodePath("MenuContent/Buttons/SettingsButton")
+settings_screen = ExtResource("2_cy28r")
+menu_content_control = NodePath("MenuContent")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=2076784045]
+modulate = Color(0, 0.36862746, 0.63529414, 1)
+repeat_size = Vector2(128, 128)
+autoscroll = Vector2(-5, -5)
+repeat_times = 9
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=954598749]
+texture = ExtResource("3_sba5c")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 128)
+
+[node name="MenuContent" type="Control" parent="." unique_id=8571161]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EngineName" type="Label" parent="MenuContent" unique_id=1308007082]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -104.0
+offset_right = 104.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "Sonic the HedgeDot"
+label_settings = SubResource("LabelSettings_s1fef")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="MenuContent" unique_id=2041322357]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -24.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "F4 for Fullscreen"
+label_settings = SubResource("LabelSettings_s1fef")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="MenuContent" unique_id=284331998]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -96.0
+offset_right = 128.0
+offset_bottom = -8.0
+grow_vertical = 0
+mouse_filter = 2
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="MenuContent/Buttons" unique_id=1591128091]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme = ExtResource("2_ymgya")
+
+[node name="Label" type="Label" parent="MenuContent/Buttons/PlayButton" unique_id=1205186381]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play"
+label_settings = SubResource("LabelSettings_s1fef")
+vertical_alignment = 1
+
+[node name="SettingsButton" type="Button" parent="MenuContent/Buttons" unique_id=1400419065]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme = ExtResource("2_ymgya")
+
+[node name="Label" type="Label" parent="MenuContent/Buttons/SettingsButton" unique_id=1382195782]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Settings"
+label_settings = SubResource("LabelSettings_s1fef")
+vertical_alignment = 1
+
+[node name="CreditsLabel" type="Button" parent="MenuContent/Buttons" unique_id=840560317]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme = ExtResource("2_ymgya")
+
+[node name="Label" type="Label" parent="MenuContent/Buttons/CreditsLabel" unique_id=603376808]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Credits"
+label_settings = SubResource("LabelSettings_s1fef")
+vertical_alignment = 1
+
+[node name="SourceLabel" type="Button" parent="MenuContent/Buttons" unique_id=1711345384]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme = ExtResource("2_ymgya")
+
+[node name="Label" type="Label" parent="MenuContent/Buttons/SourceLabel" unique_id=1495828248]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Source Code"
+label_settings = SubResource("LabelSettings_s1fef")
+vertical_alignment = 1

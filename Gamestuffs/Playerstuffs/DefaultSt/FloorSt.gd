@@ -14,6 +14,9 @@ func keyWhatevers():
 	if player.skidding:
 		player.plySprite.flip_h = (player.motion.x < 0)
 	else:
+		if player.spinning:
+			return
+			
 		if Input.is_action_pressed("ui_left"):
 			player.plySprite.flip_h = true
 		if Input.is_action_pressed("ui_right"):

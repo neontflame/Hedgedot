@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://dl6ha5pu4ndek"]
+[gd_scene format=3 uid="uid://dl6ha5pu4ndek"]
 
 [ext_resource type="Script" uid="uid://dns4ytygq6g1m" path="res://Gamestuffs/HeadsUpDisplay/HUD.gd" id="1_ucwu7"]
 [ext_resource type="Texture2D" uid="uid://b0oyf7ypvhb1r" path="res://Gamestuffs/HeadsUpDisplay/txtScore.png" id="2_0xnnm"]
@@ -18,7 +18,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_f1yyd")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -29,7 +29,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_lfyl2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"urgent",
 "speed": 2.0
 }]
@@ -40,7 +40,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_5fu13")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -51,7 +51,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("6_5p5f2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"urgent",
 "speed": 2.0
 }]
@@ -61,39 +61,42 @@ base_font = ExtResource("4_day6k")
 spacing_glyph = -1
 spacing_space = 4
 
-[node name="HUD" type="Node2D" node_paths=PackedStringArray("lifeCounter")]
+[node name="HUD" type="CanvasLayer" unique_id=945166085 node_paths=PackedStringArray("lifeCounter")]
 script = ExtResource("1_ucwu7")
-lifeCounter = NodePath("CanvasLayer/BLCorner/LifeCounter")
+lifeCounter = NodePath("BLCorner/LifeCounter")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
-
-[node name="TLCorner" type="Control" parent="CanvasLayer"]
+[node name="TLCorner" type="Control" parent="." unique_id=515997073]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+mouse_filter = 2
 
-[node name="ScoreCounter" type="Node2D" parent="CanvasLayer/TLCorner"]
-position = Vector2(16, 8)
+[node name="ScoreCounter" type="Control" parent="TLCorner" unique_id=424727565]
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 112.0
+offset_bottom = 56.0
+mouse_filter = 2
 
-[node name="Score" type="Sprite2D" parent="CanvasLayer/TLCorner/ScoreCounter"]
+[node name="Score" type="Sprite2D" parent="TLCorner/ScoreCounter" unique_id=1265610824]
 texture = ExtResource("2_0xnnm")
 centered = false
 
-[node name="Time" type="AnimatedSprite2D" parent="CanvasLayer/TLCorner/ScoreCounter"]
+[node name="Time" type="AnimatedSprite2D" parent="TLCorner/ScoreCounter" unique_id=723752613]
 position = Vector2(0, 16)
 sprite_frames = SubResource("SpriteFrames_fvc15")
-frame_progress = 0.240344
+frame_progress = 0.79835165
 centered = false
 
-[node name="Rings" type="AnimatedSprite2D" parent="CanvasLayer/TLCorner/ScoreCounter"]
+[node name="Rings" type="AnimatedSprite2D" parent="TLCorner/ScoreCounter" unique_id=528773441]
 position = Vector2(0, 32)
 sprite_frames = SubResource("SpriteFrames_uij63")
 animation = &"urgent"
 frame_progress = 0.791423
 centered = false
 
-[node name="ScoreTxt" type="Label" parent="CanvasLayer/TLCorner/ScoreCounter"]
+[node name="ScoreTxt" type="Label" parent="TLCorner/ScoreCounter" unique_id=833532743]
+layout_mode = 0
 offset_left = 40.0
 offset_right = 96.0
 offset_bottom = 16.0
@@ -101,7 +104,8 @@ theme_override_fonts/font = ExtResource("7_u2jrb")
 text = "0"
 horizontal_alignment = 2
 
-[node name="TimeTxt" type="Label" parent="CanvasLayer/TLCorner/ScoreCounter"]
+[node name="TimeTxt" type="Label" parent="TLCorner/ScoreCounter" unique_id=973031500]
+layout_mode = 0
 offset_left = 32.0
 offset_top = 16.0
 offset_right = 72.0
@@ -110,7 +114,8 @@ theme_override_fonts/font = ExtResource("7_u2jrb")
 text = "0:00"
 horizontal_alignment = 2
 
-[node name="RingsTxt" type="Label" parent="CanvasLayer/TLCorner/ScoreCounter"]
+[node name="RingsTxt" type="Label" parent="TLCorner/ScoreCounter" unique_id=1942320500]
+layout_mode = 0
 offset_left = 32.0
 offset_top = 32.0
 offset_right = 72.0
@@ -119,27 +124,37 @@ theme_override_fonts/font = ExtResource("7_u2jrb")
 text = "0"
 horizontal_alignment = 2
 
-[node name="BLCorner" type="Control" parent="CanvasLayer"]
+[node name="BLCorner" type="Control" parent="." unique_id=545735294]
 layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LifeCounter" type="Control" parent="BLCorner" unique_id=1074150631]
+layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -40.0
-offset_right = 40.0
+offset_left = 8.0
+offset_top = -24.0
+offset_right = 56.0
+offset_bottom = -8.0
 grow_vertical = 0
+mouse_filter = 2
 
-[node name="LifeCounter" type="Node2D" parent="CanvasLayer/BLCorner"]
-position = Vector2(16, 16)
-
-[node name="LifeIcon" type="Sprite2D" parent="CanvasLayer/BLCorner/LifeCounter"]
+[node name="LifeIcon" type="Sprite2D" parent="BLCorner/LifeCounter" unique_id=1275408748]
 texture = ExtResource("2_xt2ux")
 centered = false
 
-[node name="LifeX" type="Sprite2D" parent="CanvasLayer/BLCorner/LifeCounter"]
+[node name="LifeX" type="Sprite2D" parent="BLCorner/LifeCounter" unique_id=713479454]
 position = Vector2(24, 12)
 texture = ExtResource("3_7cox2")
 
-[node name="LifeName" type="Label" parent="CanvasLayer/BLCorner/LifeCounter"]
+[node name="LifeName" type="Label" parent="BLCorner/LifeCounter" unique_id=2030279962]
+layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
 offset_right = 68.0
@@ -148,7 +163,8 @@ theme_override_fonts/font = SubResource("FontVariation_8gbrd")
 theme_override_font_sizes/font_size = 8
 text = "SONIC"
 
-[node name="LifeCount" type="Label" parent="CanvasLayer/BLCorner/LifeCounter"]
+[node name="LifeCount" type="Label" parent="BLCorner/LifeCounter" unique_id=1512786299]
+layout_mode = 0
 offset_left = 25.0
 offset_top = 9.0
 offset_right = 48.0

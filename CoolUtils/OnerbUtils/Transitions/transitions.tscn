@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://4gbcyfmpmmya"]
+
+[ext_resource type="Script" uid="uid://cxq0113wgo0l4" path="res://CoolUtils/OnerbUtils/Transitions/transitions.gd" id="1_hh4nb"]
+
+[node name="Transitions" type="CanvasLayer" unique_id=184065443 node_paths=PackedStringArray("black_top", "black_bottom")]
+process_mode = 3
+layer = 10
+script = ExtResource("1_hh4nb")
+black_top = NodePath("Black_Top")
+black_bottom = NodePath("Black_Bottom")
+
+[node name="Black_Top" type="ColorRect" parent="." unique_id=201385364]
+offset_right = 320.0
+offset_bottom = 120.0
+color = Color(0, 0, 0, 1)
+
+[node name="Black_Bottom" type="ColorRect" parent="." unique_id=2066322183]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+offset_right = 320.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+color = Color(0, 0, 0, 1)

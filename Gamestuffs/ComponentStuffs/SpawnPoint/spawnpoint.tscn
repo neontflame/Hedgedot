@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://yuofiwaa0mxp"]
+
+[ext_resource type="Script" uid="uid://dmnwpbr27qokg" path="res://Gamestuffs/ComponentStuffs/SpawnPoint/spawnpoint.gd" id="1_rhi5f"]
+[ext_resource type="Texture2D" uid="uid://bcmtv3h6f6hrb" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/balance1.png" id="1_s30dk"]
+[ext_resource type="Texture2D" uid="uid://carbq1diijkl5" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/balance2.png" id="2_rhi5f"]
+[ext_resource type="Texture2D" uid="uid://dloypujhx4qn3" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/death.png" id="3_iie8o"]
+[ext_resource type="Texture2D" uid="uid://bkxbv6r8a34bo" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/drown.png" id="4_e5uc8"]
+[ext_resource type="Texture2D" uid="uid://c05s2sotirama" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/hurt.png" id="5_jlucc"]
+[ext_resource type="Texture2D" uid="uid://daq5b73vn3edc" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/idle.png" id="6_8f8rd"]
+[ext_resource type="Texture2D" uid="uid://58ha2eoaa5ns" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/bored13.png" id="7_l1afk"]
+[ext_resource type="Texture2D" uid="uid://bdatmfne2xc4d" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/bored2.png" id="8_416es"]
+[ext_resource type="Texture2D" uid="uid://b2l6c4r3bpunn" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/bored4.png" id="9_f0kwr"]
+[ext_resource type="Texture2D" uid="uid://b81p31two0eg1" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/lookUp.png" id="10_p67a4"]
+[ext_resource type="Texture2D" uid="uid://d30q7rawn28vp" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/push1.png" id="11_11ema"]
+[ext_resource type="Texture2D" uid="uid://k6201sfxeh2n" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/push2.png" id="12_8rci6"]
+[ext_resource type="Texture2D" uid="uid://b6vjnmvddpbnr" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/push3.png" id="13_1km8j"]
+[ext_resource type="Texture2D" uid="uid://bmo00ua4x6fdj" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/push4.png" id="14_ti0io"]
+[ext_resource type="Texture2D" uid="uid://sm1ofq1sm5al" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/run1.png" id="15_4axm4"]
+[ext_resource type="Texture2D" uid="uid://wq5u7v30dnx" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/run2.png" id="16_y2r2g"]
+[ext_resource type="Texture2D" uid="uid://bjbt0shx4pxlk" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/run3.png" id="17_dp5mq"]
+[ext_resource type="Texture2D" uid="uid://bi61xmi1aou3d" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/run4.png" id="18_ivvke"]
+[ext_resource type="Texture2D" uid="uid://dijyng4uy2k42" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/skid1.png" id="19_1ajhy"]
+[ext_resource type="Texture2D" uid="uid://bwmtmt85ea26h" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/skid2.png" id="20_ko086"]
+[ext_resource type="Texture2D" uid="uid://buclx1hrnvdw5" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/spin1.png" id="21_jcj5j"]
+[ext_resource type="Texture2D" uid="uid://bh1ifb30j0i4m" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/spin2.png" id="22_yvrbu"]
+[ext_resource type="Texture2D" uid="uid://c1551eldfy0a0" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/spin3.png" id="23_qrtfx"]
+[ext_resource type="Texture2D" uid="uid://ctun0b0ew4uta" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/spin4.png" id="24_8nd0w"]
+[ext_resource type="Texture2D" uid="uid://ckbaf5bts7sla" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/spin5.png" id="25_vck7f"]
+[ext_resource type="Texture2D" uid="uid://bbol1w16jx8md" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/walk1.png" id="26_vo1la"]
+[ext_resource type="Texture2D" uid="uid://jdov8noylimf" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/walk2.png" id="27_1sqjy"]
+[ext_resource type="Texture2D" uid="uid://di7ovdbvlnvd5" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/walk3.png" id="28_f6yx4"]
+[ext_resource type="Texture2D" uid="uid://dt7p083llccek" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/walk4.png" id="29_rfmv5"]
+[ext_resource type="Texture2D" uid="uid://bokq2ln6ypji1" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/walk5.png" id="30_iri0i"]
+[ext_resource type="Texture2D" uid="uid://db3dbky3sfxx4" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/walk6.png" id="31_wgdas"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jawef"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_s30dk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rhi5f")
+}],
+"loop": 1,
+"name": &"balance",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_iie8o")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_e5uc8")
+}],
+"loop": 1,
+"name": &"drown",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_jlucc")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": ExtResource("6_8f8rd")
+}, {
+"duration": 2.0,
+"texture": ExtResource("7_l1afk")
+}, {
+"duration": 2.0,
+"texture": ExtResource("8_416es")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_l1afk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_f0kwr")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_p67a4")
+}],
+"loop": 1,
+"name": &"lookUp",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_11ema")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_8rci6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_1km8j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ti0io")
+}],
+"loop": 1,
+"name": &"push",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_4axm4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_y2r2g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_dp5mq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ivvke")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_1ajhy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_ko086")
+}],
+"loop": 1,
+"name": &"skid",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_jcj5j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_yvrbu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_qrtfx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_8nd0w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_vck7f")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_vo1la")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_1sqjy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_f6yx4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_rfmv5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_iri0i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_wgdas")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 15.0
+}]
+
+[node name="Spawnpoint" type="Node2D" unique_id=1942875841 node_paths=PackedStringArray("reference_sprite")]
+script = ExtResource("1_rhi5f")
+reference_sprite = NodePath("ReferenceSprite")
+
+[node name="ReferenceSprite" type="AnimatedSprite2D" parent="." unique_id=737027824]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_jawef")
+animation = &"idle"
+autoplay = "idle"

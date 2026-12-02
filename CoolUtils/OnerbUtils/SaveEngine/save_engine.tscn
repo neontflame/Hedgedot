@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://blwjrho0ywyyr"]
+
+[ext_resource type="Script" uid="uid://dmxf6qf8sbpaa" path="res://Global/SaveEngine/save_engine.gd" id="1_p60sn"]
+
+[node name="SaveEngine" type="Node" unique_id=1678441387]
+script = ExtResource("1_p60sn")

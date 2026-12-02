@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b50w8b3qi2opq"]
+
+[ext_resource type="Script" uid="uid://celu25nqpj1ah" path="res://Gamestuffs/ComponentStuffs/RampCracker/ramp_cracker.gd" id="1_6flj0"]
+
+[node name="RampCracker" type="Area2D" unique_id=2023892705]
+script = ExtResource("1_6flj0")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://vlynk7yxanhe"]
+[gd_scene format=3 uid="uid://vlynk7yxanhe"]
 
 [ext_resource type="PackedScene" uid="uid://c5yw2i8fi5iqe" path="res://Gamestuffs/Playerstuffs/player.tscn" id="1_bnljw"]
 [ext_resource type="Script" uid="uid://dycbgvtt4vllg" path="res://Gamestuffs/Playerstuffs/Sonic/Scripts/PlayerSonic.gd" id="2_gchft"]
@@ -43,7 +43,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_gchft")
 }],
-"loop": true,
+"loop": 1,
 "name": &"balance",
 "speed": 2.0
 }, {
@@ -51,7 +51,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_4v7g7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"death",
 "speed": 5.0
 }, {
@@ -59,7 +59,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_0lmh5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"drown",
 "speed": 5.0
 }, {
@@ -67,7 +67,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("6_pgdcf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"hurt",
 "speed": 5.0
 }, {
@@ -87,7 +87,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("10_oow05")
 }],
-"loop": false,
+"loop": 0,
 "name": &"idle",
 "speed": 2.0
 }, {
@@ -95,7 +95,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("11_g13yc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"lookUp",
 "speed": 5.0
 }, {
@@ -112,7 +112,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("15_iae1w")
 }],
-"loop": true,
+"loop": 1,
 "name": &"push",
 "speed": 2.0
 }, {
@@ -129,7 +129,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("19_8svhl")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run",
 "speed": 15.0
 }, {
@@ -140,7 +140,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("21_cfp8m")
 }],
-"loop": true,
+"loop": 1,
 "name": &"skid",
 "speed": 5.0
 }, {
@@ -160,7 +160,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("26_cf6h0")
 }],
-"loop": true,
+"loop": 1,
 "name": &"spin",
 "speed": 15.0
 }, {
@@ -183,13 +183,13 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("32_0dyl8")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 15.0
 }]
 
-[node name="Player" instance=ExtResource("1_bnljw")]
+[node name="Player" unique_id=1606744053 instance=ExtResource("1_bnljw")]
 script = ExtResource("2_gchft")
 
-[node name="PlayerSprite" parent="." index="1"]
+[node name="PlayerSprite" parent="." index="2" unique_id=710515956]
 sprite_frames = SubResource("SpriteFrames_lsske")

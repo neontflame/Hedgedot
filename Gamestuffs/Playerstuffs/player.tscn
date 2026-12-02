@@ -4,8 +4,16 @@
 [ext_resource type="Texture2D" uid="uid://07255gidy50s" path="res://icon.svg" id="2_am3pi"]
 [ext_resource type="Script" uid="uid://oseymq888u58" path="res://Gamestuffs/Playerstuffs/StateMachine.gd" id="2_tcaeb"]
 [ext_resource type="Script" uid="uid://dntrkomtt6ixx" path="res://Gamestuffs/Playerstuffs/StatePattern.gd" id="4_swsfk"]
+[ext_resource type="Script" uid="uid://bko6l0pl5yueh" path="res://Gamestuffs/ComponentStuffs/InputReader/input_reader.gd" id="7_dphqx"]
+[ext_resource type="PackedScene" uid="uid://dl6ha5pu4ndek" path="res://Gamestuffs/HeadsUpDisplay/HUD.tscn" id="8_0f2hd"]
 [ext_resource type="Script" uid="uid://ua26yrv4uaxp" path="res://Gamestuffs/Playerstuffs/DefaultSt/FloorSt.gd" id="35_skerc"]
 [ext_resource type="Script" uid="uid://b16k3uxwtyl0v" path="res://Gamestuffs/Playerstuffs/DefaultSt/AirSt.gd" id="36_clr4e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7h6ww"]
+size = Vector2(19, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_swsfk"]
+size = Vector2(15, 29)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_am3pi"]
 animations = [{
@@ -98,37 +106,21 @@ animations = [{
 "speed": 15.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7h6ww"]
-size = Vector2(19, 39)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_swsfk"]
-size = Vector2(15, 29)
-
-[node name="Player" type="CharacterBody2D" unique_id=1398295792 node_paths=PackedStringArray("stateMachine", "plySprite", "defaultColl", "rollingColl")]
+[node name="Player" type="CharacterBody2D" unique_id=1398295792 node_paths=PackedStringArray("stateMachine", "plySprite", "plyCam", "inpReader", "defaultColl", "rollingColl", "rotateable_things_node", "ignore_rotation_node")]
 floor_stop_on_slope = false
 floor_constant_speed = true
-floor_max_angle = 0.918043
-floor_snap_length = 22.0
+floor_max_angle = 1.0471976
+floor_snap_length = 32.0
 safe_margin = 1.0
 script = ExtResource("1_7h6ww")
 stateMachine = NodePath("StateMachine")
 plySprite = NodePath("PlayerSprite")
+plyCam = NodePath("IgnoreRotation/Camera2D")
+inpReader = NodePath("InputReader")
 defaultColl = NodePath("DefaultCollision")
 rollingColl = NodePath("RollingCollision")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=475144774]
-position_smoothing_speed = 10.0
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-drag_left_margin = 0.1
-drag_right_margin = 0.1
-editor_draw_drag_margin = true
-
-[node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=710515956]
-position = Vector2(0, -1)
-sprite_frames = SubResource("SpriteFrames_am3pi")
-animation = &"idle"
-autoplay = "idle"
+rotateable_things_node = NodePath("RotateableThings")
+ignore_rotation_node = NodePath("IgnoreRotation")
 
 [node name="DefaultCollision" type="CollisionShape2D" parent="." unique_id=1604160417]
 shape = SubResource("RectangleShape2D_7h6ww")
@@ -136,6 +128,24 @@ shape = SubResource("RectangleShape2D_7h6ww")
 [node name="RollingCollision" type="CollisionShape2D" parent="." unique_id=1143885760]
 shape = SubResource("RectangleShape2D_swsfk")
 disabled = true
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=710515956]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_am3pi")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="RotateableThings" type="Marker2D" parent="." unique_id=1985822990]
+
+[node name="IgnoreRotation" type="Marker2D" parent="." unique_id=2083647282]
+
+[node name="Camera2D" type="Camera2D" parent="IgnoreRotation" unique_id=475144774]
+position_smoothing_speed = 10.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.05
+drag_right_margin = 0.05
+editor_draw_drag_margin = true
 
 [node name="StateMachine" type="Node" parent="." unique_id=150449831]
 script = ExtResource("2_tcaeb")
@@ -154,3 +164,8 @@ metadata/_custom_type_script = "uid://dntrkomtt6ixx"
 [node name="Hurt" type="Node" parent="StateMachine" unique_id=598784896]
 script = ExtResource("4_swsfk")
 metadata/_custom_type_script = "uid://dntrkomtt6ixx"
+
+[node name="InputReader" type="Node" parent="." unique_id=2123197718]
+script = ExtResource("7_dphqx")
+
+[node name="HUD" parent="." unique_id=945166085 instance=ExtResource("8_0f2hd")]

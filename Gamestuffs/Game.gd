@@ -1,5 +1,4 @@
 extends Node2D
-class_name SonicGame
 
 #region Staticness
 static var info:Dictionary = {
@@ -19,15 +18,19 @@ var zone:Zone
 
 #region Make shit
 func makePlayer(character:String):
-	if player != null: player.free()
+	release_player()
 	
 	player = GameUtils.get_char_asset(character, character + ".tscn").instantiate()
 	playersNode.add_child(player)
 	
-	SonicGame.playerObject = player
+	playerObject = player
+
+func release_player():
+	if player != null:
+		player.free()
 
 func makeZone(zoneName:String):
-	if zone != null: zone.free()
+	release_zone()
 		
 	zone = GameUtils.get_zone_scene(zoneName).instantiate()
 	zonesNode.add_child(zone)
@@ -36,11 +39,11 @@ func makeZone(zoneName:String):
 	
 	playerGotoSpawn()
 
+func release_zone():
+	if zone != null:
+		zone.free()
+
 func playerGotoSpawn(spawnNode:String = "Spawnpoint"):
 	if player != null and zone != null:
 		player.global_position = zone.get_node(spawnNode).global_position
 #endregion
-
-func _ready() -> void:
-	makePlayer(SonicGame.info["player"])
-	makeZone(SonicGame.info["zone"])
