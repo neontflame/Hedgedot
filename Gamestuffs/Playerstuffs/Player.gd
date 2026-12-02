@@ -207,9 +207,9 @@ func handlePhysics(controllable = true, grav = GRAVITY):
 						) - rotation
 	
 	if is_on_wall():
-		motion.x = clampf(motion.x, -1, 1)
-		if landedFrames > 10:
+		if (is_on_floor() and landedFrames > 10) or not is_on_floor():
 			print("Wall push")
+			motion.x = clampf(motion.x, -1 / 256.0, 1 / 256.0)
 	
 	move_and_slide()
 
@@ -240,21 +240,34 @@ func _physics_process(delta: float) -> void:
 	if controlLock > 0:
 		controlLock -= 1
 		
-	handle_camera(delta)
+	breno_camera(delta)
+	md_camera(delta)
 	handlePhysics()
 	debugFuckery()
 	curState.update()
 
 #region Camera Fucks
-func handle_camera(delta: float) -> void:
+func breno_camera(delta: float) -> void:
 	var camera_offset_calculation = sign(get_real_velocity().x) * 100.0
-	var offset_speed_calculation = 5.0 * delta
+	var offset_speed_calculation = 2.5 * delta
 	
 	if abs(motion.x) > 5.0:
 		plyCam.position.x = lerp(plyCam.position.x, camera_offset_calculation, offset_speed_calculation)
 	else:
 		if is_on_floor():
 			plyCam.position.x = lerp(plyCam.position.x, 0.0, offset_speed_calculation)
+
+func md_camera(delta: float) -> void:
+	# todo: implement camera falling behind when you go too fast
+	if is_on_floor():
+		if plyCam.drag_top_margin > 0: 
+			plyCam.drag_top_margin -= delta * 2
+		if plyCam.drag_bottom_margin > 0: 
+			plyCam.drag_bottom_margin -= delta * 2
+	else:
+		plyCam.drag_top_margin = 0.2
+		plyCam.drag_bottom_margin = 0.2
+
 #endregion
 
 #region Utilitary functions

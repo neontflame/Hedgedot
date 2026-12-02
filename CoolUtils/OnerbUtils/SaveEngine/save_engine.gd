@@ -6,7 +6,7 @@ enum stretch_modes {
 	VIEWPORT
 }
 
-var current_stretch_mode: stretch_modes = stretch_modes.CANVAS
+var current_stretch_mode: stretch_modes = stretch_modes.VIEWPORT
 
 enum resolution_types {
 	ORIGINAL,
@@ -15,12 +15,21 @@ enum resolution_types {
 
 var current_resolution_type: resolution_types = resolution_types.WIDE
 
-var window_size_value: int = 1
+var window_size_value: int = 2
 #endregion
+
+func configToDict() -> Dictionary:
+	var configDict:Dictionary = {
+		"curStretchMode": current_stretch_mode,
+		"resType": current_resolution_type,
+		"windowSize": window_size_value
+	}
+	return configDict
 
 func save_configs():
 	var file := FileAccess.open("user://config.bin", FileAccess.WRITE)
 	if file:
+		file.store_string(JSON.stringify(configToDict()))
 		file.close()
 
 func load_configs():
@@ -28,13 +37,20 @@ func load_configs():
 	if not file:
 		load_default_configs()
 		return
-	
-	apply_settings()
+		
+	var jsonAwesome = JSON.parse_string(file.get_as_text())
+	apply_settings(jsonAwesome)
 
 func load_default_configs():
 	apply_settings()
 
-func apply_settings() -> void:
+func apply_settings(saveDict = null) -> void:
+	if saveDict:
+		if saveDict is Dictionary:
+			current_stretch_mode = saveDict["curStretchMode"]
+			current_resolution_type = saveDict["resType"]
+			window_size_value = saveDict["windowSize"]
+	
 	set_window_size()
 	save_configs()
 
@@ -50,7 +66,7 @@ func set_window_size():
 		resolution_types.ORIGINAL:
 			get_viewport().content_scale_size = Vector2i(320, 240)
 		resolution_types.WIDE:
-			get_viewport().content_scale_size = Vector2i(427, 240)
+			get_viewport().content_scale_size = Vector2i(424, 240)
 	
 	get_viewport().size = get_viewport().content_scale_size * window_size_value
 	
