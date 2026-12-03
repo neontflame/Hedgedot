@@ -56,10 +56,15 @@ func load_default_configs():
 func apply_settings(saveDict = null) -> void:
 	if saveDict:
 		if saveDict is Dictionary:
-			current_stretch_mode = saveDict["curStretchMode"]
-			current_resolution_type = saveDict["resType"]
-			window_size_value = saveDict["windowSize"]
-			current_rotation_type = saveDict["rotationType"]
+			# tem um jeito melhor de fazer isso eu so tenho que estudar pra prova de hj -neon
+			if saveDict.has("curStretchMode"):
+				current_stretch_mode = saveDict["curStretchMode"]
+			if saveDict.has("resType"):
+				current_resolution_type = saveDict["resType"]
+			if saveDict.has("windowSize"):
+				window_size_value = saveDict["windowSize"]
+			if saveDict.has("rotationType"):
+				current_rotation_type = saveDict["rotationType"]
 	
 	set_window_size()
 	save_configs()
