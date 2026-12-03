@@ -10,10 +10,11 @@ class_name Zone
 @export var bgm: AudioStream
 
 func _ready() -> void:
-	if bgm:
-		music_engine.play_music(bgm)
-	
 	if get_tree().current_scene.name == name:
 		save_engine.load_configs()
 		SonicGame.info["zone"] = name
 		transitions.black_out("res://Gamestuffs/Game.tscn")
+		return
+		
+	if bgm:
+		music_engine.play_music(bgm)
