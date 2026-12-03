@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://07255gidy50s" path="res://icon.svg" id="2_am3pi"]
 [ext_resource type="Script" uid="uid://oseymq888u58" path="res://Gamestuffs/Playerstuffs/StateMachine.gd" id="2_tcaeb"]
 [ext_resource type="Script" uid="uid://dntrkomtt6ixx" path="res://Gamestuffs/Playerstuffs/StatePattern.gd" id="4_swsfk"]
+[ext_resource type="Script" uid="uid://dsma5r8qkr47q" path="res://Gamestuffs/Playerstuffs/DefaultSt/SpindashSt.gd" id="5_45qm3"]
 [ext_resource type="Script" uid="uid://bko6l0pl5yueh" path="res://Gamestuffs/ComponentStuffs/InputReader/input_reader.gd" id="7_dphqx"]
 [ext_resource type="PackedScene" uid="uid://dl6ha5pu4ndek" path="res://Gamestuffs/HeadsUpDisplay/HUD.tscn" id="8_0f2hd"]
 [ext_resource type="Script" uid="uid://ua26yrv4uaxp" path="res://Gamestuffs/Playerstuffs/DefaultSt/FloorSt.gd" id="35_skerc"]
@@ -24,6 +25,14 @@ animations = [{
 "loop": 1,
 "name": &"balance",
 "speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_am3pi")
+}],
+"loop": 1,
+"name": &"crouch",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -102,6 +111,14 @@ animations = [{
 "texture": ExtResource("2_am3pi")
 }],
 "loop": 1,
+"name": &"spindash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_am3pi")
+}],
+"loop": 1,
 "name": &"walk",
 "speed": 15.0
 }]
@@ -132,7 +149,7 @@ disabled = true
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=710515956]
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_am3pi")
-animation = &"idle"
+animation = &"walk"
 autoplay = "idle"
 
 [node name="RotateableThings" type="Marker2D" parent="." unique_id=1985822990]
@@ -164,6 +181,9 @@ metadata/_custom_type_script = "uid://dntrkomtt6ixx"
 [node name="Hurt" type="Node" parent="StateMachine" unique_id=598784896]
 script = ExtResource("4_swsfk")
 metadata/_custom_type_script = "uid://dntrkomtt6ixx"
+
+[node name="Spindash" type="Node" parent="StateMachine" unique_id=1066904525]
+script = ExtResource("5_45qm3")
 
 [node name="InputReader" type="Node" parent="." unique_id=2123197718]
 script = ExtResource("7_dphqx")

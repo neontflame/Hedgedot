@@ -42,6 +42,7 @@ var prevState:PlayerStatePattern = null
 @export var SLOPE_FACTOR:int = 32
 
 @export var CAN_SPIN:bool = true
+@export var CAN_SPINDASH:bool = true
 #endregion
 
 #region Uhhhhhhhhhhhhh lol
@@ -100,7 +101,7 @@ func handlePhysics(controllable = true, grav = GRAVITY):
 						motion.x = axis * 0.5
 		else:
 			# manually transcribed from sonic retro's sonic physics guide
-			if Input.is_action_just_pressed("down"):
+			if Input.is_action_pressed("down") and CAN_SPIN:
 				if abs(motion.x) >= Maths.desubpixel(128):
 					spinning = true
 			if Input.is_action_pressed("left"):
@@ -211,11 +212,20 @@ func handlePhysics(controllable = true, grav = GRAVITY):
 			print("Wall push")
 			motion.x = clampf(motion.x, -1 / 256.0, 1 / 256.0)
 	
+	# ceiling
+	if is_on_ceiling():
+		if motion.y < 0.0:
+			motion.y = 0.0
+	
 	move_and_slide()
 
 func handleJump(controllable = true):
 	# jump!
 	if is_on_floor():
+		# ignore if holding up or down, for custom abilities!
+		if inpReader.get_vertical_axis() != 0.0:
+			return
+			
 		if Input.is_action_just_pressed("gen_a") and controllable:
 			# print('pressed')
 			jumping = true

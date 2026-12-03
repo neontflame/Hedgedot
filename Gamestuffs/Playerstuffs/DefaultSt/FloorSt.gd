@@ -37,6 +37,14 @@ func animate():
 				else:
 					player.plySprite.play("walk", animSpeed)
 		else:
+			if player.inpReader.get_vertical_axis() != 0.0:
+				if player.inpReader.get_vertical_axis() < 0.0:
+					player.plySprite.play("lookUp")
+				else:
+					player.plySprite.play("crouch")
+					if Input.is_action_just_pressed("gen_a"):
+						player.changeState("Spindash")
+				return
 			player.plySprite.play("idle")
 
 func exitState():

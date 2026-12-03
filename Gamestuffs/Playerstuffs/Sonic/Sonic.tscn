@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://carbq1diijkl5" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/balance2.png" id="3_gchft"]
 [ext_resource type="Texture2D" uid="uid://dloypujhx4qn3" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/death.png" id="4_4v7g7"]
 [ext_resource type="Texture2D" uid="uid://bkxbv6r8a34bo" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/drown.png" id="5_0lmh5"]
+[ext_resource type="Texture2D" uid="uid://bk1c6smcwpoxr" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/crouch.png" id="5_oow05"]
 [ext_resource type="Texture2D" uid="uid://c05s2sotirama" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/hurt.png" id="6_pgdcf"]
 [ext_resource type="Texture2D" uid="uid://daq5b73vn3edc" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/idle.png" id="7_0a5qu"]
 [ext_resource type="Texture2D" uid="uid://58ha2eoaa5ns" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/bored13.png" id="8_v2cwg"]
@@ -29,10 +30,16 @@
 [ext_resource type="Texture2D" uid="uid://ckbaf5bts7sla" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/spin5.png" id="26_cf6h0"]
 [ext_resource type="Texture2D" uid="uid://bbol1w16jx8md" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/walk1.png" id="27_omq8b"]
 [ext_resource type="Texture2D" uid="uid://jdov8noylimf" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/walk2.png" id="28_aeura"]
+[ext_resource type="Texture2D" uid="uid://dlgvw2lbb32mo" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/spindash1.png" id="28_aufwo"]
 [ext_resource type="Texture2D" uid="uid://di7ovdbvlnvd5" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/walk3.png" id="29_d4pfg"]
+[ext_resource type="Texture2D" uid="uid://bq7gmqqxbekyc" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/spindash2.png" id="29_oow05"]
+[ext_resource type="Texture2D" uid="uid://b1qi2ij5277f8" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/spindash3.png" id="30_g13yc"]
 [ext_resource type="Texture2D" uid="uid://dt7p083llccek" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/walk4.png" id="30_v76c5"]
 [ext_resource type="Texture2D" uid="uid://bokq2ln6ypji1" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/walk5.png" id="31_m3fus"]
+[ext_resource type="Texture2D" uid="uid://w4tredtjq81q" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/spindash4.png" id="31_xbnva"]
 [ext_resource type="Texture2D" uid="uid://db3dbky3sfxx4" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/walk6.png" id="32_0dyl8"]
+[ext_resource type="Texture2D" uid="uid://bsodwhgwsuti5" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/spindash5.png" id="32_jjoqc"]
+[ext_resource type="Texture2D" uid="uid://kutib0u1jhev" path="res://Gamestuffs/Playerstuffs/Sonic/Sprites/spindash6.png" id="33_nub4m"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lsske"]
 animations = [{
@@ -49,9 +56,17 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("5_oow05")
+}],
+"loop": 0,
+"name": &"crouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("4_4v7g7")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death",
 "speed": 5.0
 }, {
@@ -59,7 +74,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_0lmh5")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"drown",
 "speed": 5.0
 }, {
@@ -67,7 +82,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("6_pgdcf")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hurt",
 "speed": 5.0
 }, {
@@ -95,7 +110,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("11_g13yc")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"lookUp",
 "speed": 5.0
 }, {
@@ -166,6 +181,41 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("28_aufwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_oow05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_aufwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_g13yc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_aufwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_xbnva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_aufwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_jjoqc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_aufwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_nub4m")
+}],
+"loop": 1,
+"name": &"spindash",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("27_omq8b")
 }, {
 "duration": 1.0,
@@ -193,3 +243,4 @@ script = ExtResource("2_gchft")
 
 [node name="PlayerSprite" parent="." index="2" unique_id=710515956]
 sprite_frames = SubResource("SpriteFrames_lsske")
+frame_progress = 0.5690241
