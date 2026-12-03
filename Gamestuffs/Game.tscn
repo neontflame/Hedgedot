@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://coq28pfn6njkd" path="res://Gamestuffs/Game.gd" id="1_wmjmx"]
 
-[node name="Node2D" type="Node2D" unique_id=1259964630 node_paths=PackedStringArray("playersNode", "zonesNode")]
+[node name="Game" type="Node2D" unique_id=1259964630 node_paths=PackedStringArray("playersNode", "zonesNode")]
 script = ExtResource("1_wmjmx")
 playersNode = NodePath("Players")
 zonesNode = NodePath("Zone")

@@ -317,7 +317,7 @@ fill_texture_z_index = 0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s1fef"]
 size = Vector2(128, 256)
 
-[node name="Node2D" type="Node2D" unique_id=1483256307]
+[node name="Test1" type="Node2D" unique_id=1483256307]
 script = ExtResource("1_lda50")
 
 [node name="Spawnpoint" parent="." unique_id=1942875841 instance=ExtResource("2_yfuaa")]

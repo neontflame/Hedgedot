@@ -15,7 +15,7 @@ func black_in():
 	transition_tween.tween_property(black_top, "scale:y", 0.0, 1.0)
 	transition_tween.tween_property(black_bottom, "scale:y", 0.0, 1.0)
 
-func black_out(next_level_id: int):
+func black_out(next_level_id):
 	global_commands.kill_tween(transition_tween)
 	transition_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
 	transition_tween.set_parallel(true)
@@ -23,7 +23,15 @@ func black_out(next_level_id: int):
 	transition_tween.tween_property(black_bottom, "scale:y", 1.0, 1.0)
 	if get_tree().paused:
 		get_tree().set_pause(false)
-	for entry in global_commands.level_library:
-		if entry.id == next_level_id:
-			global_commands.current_level = next_level_id
-			scene_loader.load_scene(entry.scene_path)
+		
+	if next_level_id is int:
+		# breno way
+		for entry in global_commands.level_library:
+			if entry.id == next_level_id:
+				global_commands.current_level = next_level_id
+				scene_loader.load_scene(entry.scene_path)
+	elif next_level_id is String:
+		# neon way
+		scene_loader.load_scene(next_level_id) 
+	else:
+		push_error("not an int nor a string What are you doooooooooing")

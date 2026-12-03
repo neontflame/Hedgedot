@@ -47,3 +47,10 @@ func playerGotoSpawn(spawnNode:String = "Spawnpoint"):
 	if player != null and zone != null:
 		player.global_position = zone.get_node(spawnNode).global_position
 #endregion
+
+func _ready() -> void:
+	if get_tree().current_scene.name != name: return
+	
+	makePlayer(info["player"])
+	makeZone(info["zone"])
+	transitions.black_in()

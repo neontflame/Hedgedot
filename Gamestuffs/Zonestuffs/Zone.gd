@@ -8,10 +8,7 @@ class_name Zone
 }
 
 func _ready() -> void:
-	transitions.black_in()
-	
-	if not SonicGame.playerObject:
-		SonicGame.makePlayer(SonicGame.info["player"])
-		
-	if not SonicGame.zoneObject:
-		SonicGame.makeZone(SonicGame.info["zone"])
+	if get_tree().current_scene.name == name:
+		save_engine.load_configs()
+		SonicGame.info["zone"] = name
+		transitions.black_out("res://Gamestuffs/Game.tscn")
