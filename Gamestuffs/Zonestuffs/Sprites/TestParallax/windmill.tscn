@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c1jv1j5b048p6"]
+
+[ext_resource type="Texture2D" uid="uid://bmr7ow4ij2bm4" path="res://Gamestuffs/Zonestuffs/Sprites/TestParallax/windmill_windmill2.png" id="1_mqdfg"]
+[ext_resource type="Script" uid="uid://bomrpvst8f3ku" path="res://Gamestuffs/Zonestuffs/Sprites/TestParallax/windmill.gd" id="2_5o3mw"]
+[ext_resource type="Texture2D" uid="uid://cteulg088i3xi" path="res://Gamestuffs/Zonestuffs/Sprites/TestParallax/windmill_windmill1.png" id="3_80d5n"]
+
+[node name="Windmill" type="Sprite2D" unique_id=1152624348 node_paths=PackedStringArray("windmill")]
+texture = ExtResource("1_mqdfg")
+script = ExtResource("2_5o3mw")
+windmill = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=94716261]
+texture = ExtResource("3_80d5n")

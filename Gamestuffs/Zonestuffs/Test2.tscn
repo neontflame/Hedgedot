@@ -1,0 +1,217 @@
+[gd_scene format=4 uid="uid://c8o2c55k7mw68"]
+
+[ext_resource type="Script" uid="uid://w1inoge1cqr3" path="res://Gamestuffs/Zonestuffs/Zone.gd" id="1_rnp3w"]
+[ext_resource type="AudioStream" uid="uid://d0pmdbtr15aju" path="res://Gamestuffs/Soundstuffs/Music/SUGOI_SkyTopZone.ogg" id="2_0hsrr"]
+[ext_resource type="PackedScene" uid="uid://yuofiwaa0mxp" path="res://Gamestuffs/ComponentStuffs/SpawnPoint/spawnpoint.tscn" id="3_hkg6g"]
+[ext_resource type="Texture2D" uid="uid://b054lhftb3vb1" path="res://Gamestuffs/Zonestuffs/Sprites/TestParallax/windmill_sea.png" id="4_k0nf1"]
+[ext_resource type="Script" uid="uid://2gjr7be5sgfd" path="res://Gamestuffs/ComponentStuffs/CCKCurvedTerrain/cck_curved_terrain.gd" id="4_nukbq"]
+[ext_resource type="Texture2D" uid="uid://cuc23swhlodle" path="res://Gamestuffs/Zonestuffs/Sprites/TestParallax/windmill_bottom_top.png" id="5_8ee6w"]
+[ext_resource type="Script" uid="uid://dhdc4b8yddyej" path="res://addons/rmsmartshape/shapes/shape.gd" id="5_gokh7"]
+[ext_resource type="Texture2D" uid="uid://brudrvx5lgmjl" path="res://Gamestuffs/Zonestuffs/Sprites/TestParallax/windmill_top.png" id="5_hkg6g"]
+[ext_resource type="Script" uid="uid://bwcf4pjgprn0k" path="res://addons/rmsmartshape/shapes/point.gd" id="6_60djr"]
+[ext_resource type="PackedScene" uid="uid://c1jv1j5b048p6" path="res://Gamestuffs/Zonestuffs/Sprites/TestParallax/windmill.tscn" id="6_nukbq"]
+[ext_resource type="Texture2D" uid="uid://p5tp603pptlp" path="res://Gamestuffs/Zonestuffs/Sprites/TestParallax/windmill_bottom.png" id="6_rnp3w"]
+[ext_resource type="Script" uid="uid://bo5f7qe27jfje" path="res://addons/rmsmartshape/shapes/point_array.gd" id="7_qpoe3"]
+[ext_resource type="Script" uid="uid://llobjh5hvry" path="res://addons/rmsmartshape/shapes/mesh.gd" id="8_3ddfx"]
+[ext_resource type="Texture2D" uid="uid://d4frucejc8gmk" path="res://Gamestuffs/Zonestuffs/Sprites/test_textures1.png" id="9_64hcq"]
+[ext_resource type="Script" uid="uid://mc8hrt0xxmjg" path="res://addons/rmsmartshape/shapes/mesh_cache.gd" id="10_2xxno"]
+[ext_resource type="Script" uid="uid://0lhxan4cqrc1" path="res://addons/rmsmartshape/materials/edge_material_metadata.gd" id="11_tuscc"]
+[ext_resource type="Script" uid="uid://nc5bfedvnpgm" path="res://addons/rmsmartshape/materials/shape_material.gd" id="14_j3237"]
+[ext_resource type="Texture2D" uid="uid://gtdir25c7obn" path="res://Gamestuffs/Zonestuffs/Sprites/TestParallax/windmill_clouds.png" id="14_n1pkg"]
+[ext_resource type="Script" uid="uid://ddeuo1xtft5p7" path="res://Gamestuffs/MenuStuffs/PauseMenu/the_pauser.gd" id="16_y3q5a"]
+[ext_resource type="PackedScene" uid="uid://rqhdgkp424lt" path="res://Gamestuffs/MenuStuffs/PauseMenu/pause_menu.tscn" id="17_07agq"]
+
+[sub_resource type="Gradient" id="Gradient_n1pkg"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0.627451, 0.8784314, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_k0nf1"]
+gradient = SubResource("Gradient_n1pkg")
+
+[sub_resource type="Gradient" id="Gradient_k0nf1"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0.2509804, 0.8784314, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8ee6w"]
+gradient = SubResource("Gradient_k0nf1")
+
+[sub_resource type="Resource" id="Resource_i4sqf"]
+script = ExtResource("6_60djr")
+position = Vector2(-1856, 192)
+texture_idx = 2
+
+[sub_resource type="Resource" id="Resource_n1pkg"]
+script = ExtResource("6_60djr")
+position = Vector2(2368, 192)
+
+[sub_resource type="Resource" id="Resource_k0nf1"]
+script = ExtResource("6_60djr")
+position = Vector2(2368, 256)
+
+[sub_resource type="Resource" id="Resource_8ee6w"]
+script = ExtResource("6_60djr")
+position = Vector2(-1856, 256)
+
+[sub_resource type="Resource" id="Resource_rnp3w"]
+script = ExtResource("6_60djr")
+position = Vector2(-1856, 192)
+texture_idx = 2
+
+[sub_resource type="Resource" id="Resource_0hsrr"]
+script = ExtResource("7_qpoe3")
+_points = {
+0: SubResource("Resource_i4sqf"),
+1: SubResource("Resource_n1pkg"),
+2: SubResource("Resource_k0nf1"),
+3: SubResource("Resource_8ee6w"),
+4: SubResource("Resource_rnp3w")
+}
+_point_order = PackedInt32Array(0, 1, 2, 3, 4)
+_constraints = {
+Vector2i(0, 4): 15
+}
+_next_key = 7
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_gokh7"]
+_surfaces = [{
+"aabb": AABB(-1856, 192, 0, 4224, 64, 1e-05),
+"attribute_data": PackedByteArray("/////wAAFEIAAEBAAAAUQgAAQED/////AAAUQgAAgEAAABRCAACAQP////8AAOjBAACAQAAA6MEAAIBA/////wAA6MEAAEBAAADowQAAQEA="),
+"format": 34359742527,
+"index_count": 9,
+"index_data": PackedByteArray("AAABAAIAAgADAAMAAwAAAAIA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAURQAAQEMAAAAAAAAURQAAgEMAAAAAAADoxAAAgEMAAAAAAADoxAAAQEMAAAAA/////////7//////////v/////////+//////////78=")
+}]
+
+[sub_resource type="Resource" id="Resource_3ddfx"]
+script = ExtResource("8_3ddfx")
+texture = ExtResource("9_64hcq")
+mesh = SubResource("ArrayMesh_gokh7")
+z_index = -10
+
+[sub_resource type="Resource" id="Resource_64hcq"]
+script = ExtResource("10_2xxno")
+meshes = Array[ExtResource("8_3ddfx")]([SubResource("Resource_3ddfx")])
+
+[sub_resource type="Resource" id="Resource_nukbq"]
+script = ExtResource("14_j3237")
+fill_textures = Array[Texture2D]([ExtResource("9_64hcq")])
+
+[node name="Test2" type="Node2D" unique_id=1483256307]
+script = ExtResource("1_rnp3w")
+bgm = ExtResource("2_0hsrr")
+
+[node name="TestParallax" type="Node2D" parent="." unique_id=1841186926]
+z_index = -100
+
+[node name="Sky" type="Parallax2D" parent="TestParallax" unique_id=1496303272]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(0, 64)
+repeat_size = Vector2(512, 0)
+autoscroll = Vector2(-1, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="TestParallax/Sky" unique_id=1673418601]
+texture = ExtResource("14_n1pkg")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 128)
+
+[node name="Sprite2D2" type="Sprite2D" parent="TestParallax/Sky" unique_id=393599651]
+position = Vector2(0, 320)
+texture = SubResource("GradientTexture2D_k0nf1")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 512)
+
+[node name="Ocean" type="Parallax2D" parent="TestParallax" unique_id=900003004]
+scroll_scale = Vector2(0.1, 0.1)
+scroll_offset = Vector2(0, 192)
+repeat_size = Vector2(512, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="TestParallax/Ocean" unique_id=2092884753]
+texture = ExtResource("4_k0nf1")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 128)
+
+[node name="Sprite2D2" type="Sprite2D" parent="TestParallax/Ocean" unique_id=1504577595]
+position = Vector2(0, 320)
+texture = SubResource("GradientTexture2D_8ee6w")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 512)
+
+[node name="BuildingsBG" type="Parallax2D" parent="TestParallax" unique_id=2029844931]
+scroll_scale = Vector2(0.1, 0.1)
+scroll_offset = Vector2(0, 192)
+repeat_size = Vector2(512, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="TestParallax/BuildingsBG" unique_id=610211215]
+position = Vector2(0, -128)
+texture = ExtResource("5_hkg6g")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 128)
+
+[node name="Windmill" parent="TestParallax/BuildingsBG" unique_id=1152624348 instance=ExtResource("6_nukbq")]
+position = Vector2(-192, -128)
+
+[node name="Windmill2" parent="TestParallax/BuildingsBG" unique_id=907857207 instance=ExtResource("6_nukbq")]
+position = Vector2(-128, -112)
+
+[node name="Windmill3" parent="TestParallax/BuildingsBG" unique_id=350996079 instance=ExtResource("6_nukbq")]
+position = Vector2(112, -128)
+
+[node name="Windmill4" parent="TestParallax/BuildingsBG" unique_id=527723322 instance=ExtResource("6_nukbq")]
+position = Vector2(176, -112)
+
+[node name="CityBottom" type="Parallax2D" parent="TestParallax" unique_id=1358897337]
+scroll_scale = Vector2(0.5, 0.5)
+scroll_offset = Vector2(0, 176)
+repeat_size = Vector2(512, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="TestParallax/CityBottom" unique_id=461249220]
+texture = ExtResource("5_8ee6w")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 64)
+
+[node name="CityBottom2" type="Parallax2D" parent="TestParallax" unique_id=741821253]
+scroll_scale = Vector2(0.5, 0.5)
+scroll_offset = Vector2(0, 176)
+repeat_size = Vector2(512, 0)
+repeat_times = 4
+
+[node name="Sprite2D2" type="Sprite2D" parent="TestParallax/CityBottom2" unique_id=123610256]
+texture_repeat = 2
+position = Vector2(0, 416)
+texture = ExtResource("6_rnp3w")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 768)
+
+[node name="Spawnpoint" parent="." unique_id=1942875841 instance=ExtResource("3_hkg6g")]
+position = Vector2(0, 172)
+
+[node name="CCKCurvedTerrain" type="StaticBody2D" parent="." unique_id=1835305036 node_paths=PackedStringArray("obj_shape")]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("4_nukbq")
+visible_collision = true
+obj_shape = NodePath("CCKCurvedTerrain_SS2D_Shape")
+metadata/_custom_type_script = "uid://2gjr7be5sgfd"
+
+[node name="CCKCurvedTerrain_SS2D_Shape" type="Node2D" parent="CCKCurvedTerrain" unique_id=1900063392]
+script = ExtResource("5_gokh7")
+_points = SubResource("Resource_0hsrr")
+_mesh_cache = SubResource("Resource_64hcq")
+shape_material = SubResource("Resource_nukbq")
+collision_polygon_node_path = NodePath("../CollisionPolygon2D")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CCKCurvedTerrain" unique_id=1641299759]
+polygon = PackedVector2Array(-1856, 192, 2368, 192, 2368, 256, -1856, 256)
+metadata/_edit_lock_ = true
+
+[node name="ThePauser" type="Node" parent="." unique_id=1769931798]
+script = ExtResource("16_y3q5a")
+pause_menu = ExtResource("17_07agq")
+metadata/_custom_type_script = "uid://ddeuo1xtft5p7"
