@@ -30,6 +30,7 @@ global_commands="*uid://de3tmsgt3dlij"
 scene_loader="*uid://cdggksptf7mrv"
 save_engine="*uid://blwjrho0ywyyr"
 transitions="*uid://4gbcyfmpmmya"
+music_engine="*uid://bij30blvqbsq6"
 
 [display]
 

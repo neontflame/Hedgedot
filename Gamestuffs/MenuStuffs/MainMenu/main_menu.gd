@@ -1,6 +1,10 @@
 extends Control
 class_name MainMenu
 
+@export_category("Music")
+@export var menu_music: AudioStream
+@export_category("")
+
 @export_category("Buttons")
 @export var button_vbox: VBoxContainer
 @export_group("Play Button")
@@ -20,6 +24,8 @@ var menu_tween: Tween
 
 func _ready() -> void:
 	connect_button_signals()
+	
+	music_engine.play_music(menu_music)
 	
 	if SonicGame.playerObject or SonicGame.zoneObject:
 		SonicGame.release_player()

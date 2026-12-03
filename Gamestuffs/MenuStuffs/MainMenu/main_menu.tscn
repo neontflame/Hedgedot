@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://nd5d2s0v6y71" path="res://Gamestuffs/MenuStuffs/MainMenu/main_menu.gd" id="1_vfbks"]
 [ext_resource type="PackedScene" uid="uid://dm5wrte4xgfuw" path="res://Gamestuffs/MenuStuffs/SettingsMenu/settings_menu.tscn" id="2_cy28r"]
+[ext_resource type="AudioStream" uid="uid://dtb4cxws3lnv2" path="res://Gamestuffs/Soundstuffs/Music/S3A_Competitive.ogg" id="2_wbkq0"]
 [ext_resource type="FontFile" uid="uid://bfyfs74g6gepd" path="res://CoolUtils/OnerbUtils/Fonts/ModernDOS8x16.ttf" id="2_yb7i1"]
 [ext_resource type="Theme" uid="uid://dq3ngaijp3t0d" path="res://Gamestuffs/ThemeStuffs/empty_ashell_button.tres" id="2_ymgya"]
 [ext_resource type="Texture2D" uid="uid://bqj7fn4feh4d" path="res://Gamestuffs/MenuStuffs/Components/Art/hedgedot_menu_bg.png" id="3_sba5c"]
@@ -24,6 +25,7 @@ grow_vertical = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 script = ExtResource("1_vfbks")
+menu_music = ExtResource("2_wbkq0")
 button_vbox = NodePath("MenuContent/Buttons")
 play_button = NodePath("MenuContent/Buttons/PlayButton")
 settings_button = NodePath("MenuContent/Buttons/SettingsButton")

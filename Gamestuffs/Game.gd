@@ -13,8 +13,8 @@ static var lives:int = 3
 @export var playersNode:Node2D
 @export var zonesNode:Node2D
 
-var player:Player
-var zone:Zone
+var player: Player
+var zone: Zone
 
 #region Make shit
 func makePlayer(character:String):

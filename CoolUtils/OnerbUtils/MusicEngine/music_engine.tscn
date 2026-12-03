@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bij30blvqbsq6"]
+
+[ext_resource type="Script" uid="uid://dtpf0njmw1yu6" path="res://CoolUtils/OnerbUtils/MusicEngine/music_engine.gd" id="1_8l3wu"]
+
+[node name="MusicEngine" type="Node" unique_id=286818151 node_paths=PackedStringArray("music_player")]
+script = ExtResource("1_8l3wu")
+music_player = NodePath("MusicStream")
+
+[node name="MusicStream" type="AudioStreamPlayer" parent="." unique_id=1441615642]

@@ -10,9 +10,8 @@ class_name Zone
 func _ready() -> void:
 	transitions.black_in()
 	
-	if not SonicGame.playerObject and not SonicGame.zoneObject:
+	if not SonicGame.playerObject:
 		SonicGame.makePlayer(SonicGame.info["player"])
+		
+	if not SonicGame.zoneObject:
 		SonicGame.makeZone(SonicGame.info["zone"])
-	
-	# get_tree().root.set_content_scale_mode(Window.CONTENT_SCALE_MODE_CANVAS_ITEMS)
-	# DisplayServer.window_set_size(Vector2i(427, 240))
