@@ -3,18 +3,27 @@ class_name SettingsMenu
 
 @export_category("Buttons")
 @export var button_vbox: VBoxContainer
+
 @export_group("Resolution Type Button")
 @export var res_type_button: Button
 @export_group("")
+
 @export_group("Stretch Mode Button")
 @export var stretch_mode_button: Button
 @export_group("")
+
 @export_group("Window Size Button")
 @export var window_size_button: Button
 @export_group("")
+
+@export_group("Rotation Type Button")
+@export var rotation_type_button: Button
+@export_group("")
+
 @export_group("Exit Button")
 @export var exit_settings_button: Button
 @export_group("")
+
 @export_category("")
 
 @export_category("Components")
@@ -44,6 +53,7 @@ func connect_button_signals() -> void:
 	res_type_button.pressed.connect(on_res_type_pressed)
 	stretch_mode_button.pressed.connect(on_st_mode_pressed)
 	window_size_button.pressed.connect(on_window_size_button_pressed)
+	rotation_type_button.pressed.connect(on_rotation_type_button_pressed)
 	exit_settings_button.pressed.connect(on_exit_settings_pressed)
 	
 	for button: Button in button_vbox.get_children():
@@ -64,6 +74,10 @@ func set_settings_text() -> void:
 	var window_size_label: Label = window_size_button.get_node("Label")
 	if window_size_label:
 		window_size_label.text = str("Window Size: ", save_engine.window_size_value, "x")
+	
+	var rotation_type_label: Label = rotation_type_button.get_node("Label")
+	if rotation_type_label:
+		rotation_type_label.text = str("Rotation Type: ", get_rotation_mode_name())
 
 func get_resolution_type_name() -> String:
 	match save_engine.current_resolution_type:
@@ -80,6 +94,15 @@ func get_stretch_mode_name() -> String:
 			return "Clean"
 		save_engine.stretch_modes.VIEWPORT:
 			return "Pixelated"
+	
+	return "Not Found"
+
+func get_rotation_mode_name() -> String:
+	match save_engine.current_rotation_type:
+		save_engine.rotation_types.ORIGINAL:
+			return "Original"
+		save_engine.rotation_types.SMOOTH:
+			return "Smooth"
 	
 	return "Not Found"
 #endregion
@@ -131,6 +154,18 @@ func on_window_size_button_pressed() -> void:
 		test_value = 1
 	
 	save_engine.window_size_value = test_value
+	
+	save_engine.apply_settings()
+	set_settings_text()
+
+func on_rotation_type_button_pressed() -> void:
+	on_button_pressed(rotation_type_button)
+	
+	match save_engine.current_rotation_type:
+		save_engine.rotation_types.ORIGINAL:
+			save_engine.current_rotation_type = save_engine.rotation_types.SMOOTH
+		save_engine.rotation_types.SMOOTH:
+			save_engine.current_rotation_type = save_engine.rotation_types.ORIGINAL
 	
 	save_engine.apply_settings()
 	set_settings_text()

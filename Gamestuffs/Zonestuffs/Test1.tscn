@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://w1inoge1cqr3" path="res://Gamestuffs/Zonestuffs/Zone.gd" id="1_lda50"]
 [ext_resource type="Texture2D" uid="uid://d4frucejc8gmk" path="res://Gamestuffs/Zonestuffs/Sprites/test_textures1.png" id="2_6oy6m"]
+[ext_resource type="AudioStream" uid="uid://d0pmdbtr15aju" path="res://Gamestuffs/Soundstuffs/Music/SUGOI_SkyTopZone.ogg" id="2_md1rk"]
 [ext_resource type="PackedScene" uid="uid://rqhdgkp424lt" path="res://Gamestuffs/MenuStuffs/PauseMenu/pause_menu.tscn" id="2_vs5rd"]
 [ext_resource type="PackedScene" uid="uid://yuofiwaa0mxp" path="res://Gamestuffs/ComponentStuffs/SpawnPoint/spawnpoint.tscn" id="2_yfuaa"]
 [ext_resource type="Script" uid="uid://2gjr7be5sgfd" path="res://Gamestuffs/ComponentStuffs/CCKCurvedTerrain/cck_curved_terrain.gd" id="3_1dhnb"]
@@ -356,6 +357,7 @@ size = Vector2(128, 256)
 
 [node name="Test1" type="Node2D" unique_id=1483256307]
 script = ExtResource("1_lda50")
+bgm = ExtResource("2_md1rk")
 
 [node name="Spawnpoint" parent="." unique_id=1942875841 instance=ExtResource("2_yfuaa")]
 position = Vector2(24, 172)

@@ -200,12 +200,19 @@ func handlePhysics(controllable = true, grav = GRAVITY):
 	
 	# print("vel: ", motion, " | vel(air): ", prevAirMotion, " | angle: ", rad_to_deg(rotation), " | floor: ", is_on_floor())
 	# and for my next trick i will indent an expression
-	plySprite.rotation = (
-							round(
-								(up_direction.angle() + deg90) / deg45
-							) 
-							* deg45
-						) - rotation
+	if save_engine.current_rotation_type == save_engine.rotation_types.ORIGINAL:
+		plySprite.rotation = (
+								round(
+									(up_direction.angle() + deg90) / deg45
+								) 
+								* deg45
+							) - rotation
+	else:
+		plySprite.rotation = lerp_angle(
+			plySprite.rotation,
+			(up_direction.angle() + deg90),
+			(30.0 if is_on_floor() else 5.0) * get_physics_process_delta_time()
+		)
 	
 	if is_on_wall():
 		if (is_on_floor() and landedFrames > 10) or not is_on_floor():

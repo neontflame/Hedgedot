@@ -45,7 +45,7 @@ func connect_button_signals() -> void:
 #endregion
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("pause"):
+	if Input.is_action_just_pressed("pause") and not pause_tween.is_running():
 		on_resume_pressed()
 	
 	for button: Button in button_vbox.get_children():
@@ -101,6 +101,8 @@ func on_exit_game_pressed() -> void:
 	pause_tween.tween_property(menu_content, "position:y", 320.0, 0.5)
 	
 	get_tree().set_pause(false)
+	
+	music_engine.stop_music(true)
 	
 	transitions.black_out(0)
 #endregion

@@ -16,13 +16,22 @@ enum resolution_types {
 var current_resolution_type: resolution_types = resolution_types.WIDE
 
 var window_size_value: int = 2
+
+enum rotation_types {
+	ORIGINAL,
+	SMOOTH
+}
+
+var current_rotation_type: rotation_types = rotation_types.ORIGINAL
+
 #endregion
 
 func configToDict() -> Dictionary:
 	var configDict:Dictionary = {
 		"curStretchMode": current_stretch_mode,
 		"resType": current_resolution_type,
-		"windowSize": window_size_value
+		"windowSize": window_size_value,
+		"rotationType": current_rotation_type
 	}
 	return configDict
 
@@ -50,6 +59,7 @@ func apply_settings(saveDict = null) -> void:
 			current_stretch_mode = saveDict["curStretchMode"]
 			current_resolution_type = saveDict["resType"]
 			window_size_value = saveDict["windowSize"]
+			current_rotation_type = saveDict["rotationType"]
 	
 	set_window_size()
 	save_configs()

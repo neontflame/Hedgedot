@@ -13,6 +13,8 @@ func play_music(song: AudioStream):
 	if music_player.is_playing():
 		music_player.stop()
 	
+	global_commands.kill_tween(fade_tween)
+	
 	setup_stream(music_player, song)
 	music_player.play()
 #endregion

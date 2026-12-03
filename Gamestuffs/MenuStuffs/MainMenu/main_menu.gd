@@ -62,6 +62,8 @@ func on_play_pressed() -> void:
 	menu_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
 	menu_tween.tween_property(menu_content_control, "position:y", 320.0, 0.5)
 	
+	music_engine.fade_out_music(1.0)
+	
 	await menu_tween.finished
 	
 	transitions.black_out(1)

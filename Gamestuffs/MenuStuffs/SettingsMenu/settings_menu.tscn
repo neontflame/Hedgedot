@@ -13,13 +13,14 @@ shadow_size = 4
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0, 2)
 
-[node name="SettingsMenu" type="CanvasLayer" unique_id=926640841 node_paths=PackedStringArray("button_vbox", "res_type_button", "stretch_mode_button", "window_size_button", "exit_settings_button", "menu_content", "scroller")]
+[node name="SettingsMenu" type="CanvasLayer" unique_id=926640841 node_paths=PackedStringArray("button_vbox", "res_type_button", "stretch_mode_button", "window_size_button", "rotation_type_button", "exit_settings_button", "menu_content", "scroller")]
 layer = 101
 script = ExtResource("1_3nvbs")
 button_vbox = NodePath("MenuContent/ScrollContainer/Buttons")
 res_type_button = NodePath("MenuContent/ScrollContainer/Buttons/ResTypeButton")
 stretch_mode_button = NodePath("MenuContent/ScrollContainer/Buttons/StretchModeButton")
 window_size_button = NodePath("MenuContent/ScrollContainer/Buttons/WindowSizeButton")
+rotation_type_button = NodePath("MenuContent/ScrollContainer/Buttons/RotationTypeButton")
 exit_settings_button = NodePath("MenuContent/ScrollContainer/Buttons/ExitSettingsLabel")
 menu_content = NodePath("MenuContent")
 scroller = NodePath("CenterOnScrollContainer")
@@ -70,6 +71,7 @@ vertical_scroll_mode = 3
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
+alignment = 1
 
 [node name="ResTypeButton" type="Button" parent="MenuContent/ScrollContainer/Buttons" unique_id=1591128091]
 custom_minimum_size = Vector2(0, 16)
@@ -123,6 +125,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Window Size"
+label_settings = SubResource("LabelSettings_s1fef")
+vertical_alignment = 1
+
+[node name="RotationTypeButton" type="Button" parent="MenuContent/ScrollContainer/Buttons" unique_id=805151973]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme = ExtResource("3_avr1o")
+
+[node name="Label" type="Label" parent="MenuContent/ScrollContainer/Buttons/RotationTypeButton" unique_id=1813384937]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Rotation Type"
 label_settings = SubResource("LabelSettings_s1fef")
 vertical_alignment = 1
 

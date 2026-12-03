@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/S3A_Competitive.ogg-f9f35c580458512e76bc50317
 [params]
 
 loop=true
-loop_offset=1.961
+loop_offset=1.9609999999999999
 bpm=0.0
 beat_count=0
 bar_beats=4
