@@ -239,7 +239,7 @@ _point_order = PackedInt32Array(0, 28, 5, 10, 8, 7, 11, 13, 14, 16, 19, 18, 21, 
 _constraints = {
 Vector2i(0, 4): 15
 }
-_next_key = 54
+_next_key = 55
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_yfuaa"]
 _surfaces = [{
